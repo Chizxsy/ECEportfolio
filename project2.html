@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPGA Oscilloscope</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+
+</head>
+<body>
+
+    <nav class="top-bar">
+        <div class="nav-left">
+            <a href="index.html" class="nav-name">Charles Fischer</a>
+            <span class="nav-title">|  Electrical Engineer</span>
+        </div>
+        <div class="nav-right">
+            <a href="index.html" class="nav-link">Projects</a>
+            <a href="about.html" class="nav-link"> About</a>
+
+            
+            <a href="www.linkedin.com/in/charles-fischer-087573208" class="nav-icon" target="_blank" aria-label="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://github.com/Chizxsy" class="nav-icon" target="_blank" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="content project-detail">
+
+        <header class="project-header">
+            <a href="index.html" class="breadcrumb-link">&larr; Back to Projects</a>
+            <h1>Voice Controlled Wireless Bike Shifter</h1>
+            <p class="project-subtitle">
+                A voice controlled bike shifter to disabled veterans to ride their bikes.
+            </p>
+        </header>
+
+        <div class="capstone-tag">
+            Senior Capstone Team Project | <strong>University of San Diego</strong>
+        </div>
+
+        <div class="project-gallery video-container">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/eQP-Ze1ykz4?si=2hPaP4LH74hrX8NV" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+
+        <div class="project-info">
+            
+            
+            <div class="info-section">
+                <h3>Project Objective</h3>
+                <p>
+                    The objective of this project to enable Veterans with missing digits or numbness in their hands to ride their bikes in comfort again. 
+                </p>
+            </div>
+
+            <div class="info-section">
+                <h3>Tools & Technologies</h3>
+                <ul class="tech-list">
+                    <li>Python</li>
+                    <li>C/C++</li>
+                    <li>TensorFlow</li>
+                    <li>ML for Edge</li>
+
+                </ul>
+            </div>
+
+            <div class="info-section">
+                <h3>Process & Challenges</h3>
+                <p>
+                    After meeting with veterans through Adaptive Adventures, we created a set of criteria and assumptions regarding accuracy, easy of use, and battery life for our future product.
+                </p>
+                <p>
+                    Once we had an idea in mind, the research began. Starting with papers on neural networks on edge devices as well as audio processing. Development in Python using TensorFlow started shortly after.
+                </p>
+                <p>
+                    In order to use a <strong>Convolutional Nerual Network (CNN)</strong>, a method of image recognition base on pattern recognition from a training data set, our audio data needed to be converted into into a usable image format. This was done by taking the fast fourier transform, then computing the spectrogram using frequency on the y axis and time series on the x axis. See image below.
+                </p>
+            </div>
+
+            <div class="project-gallery">
+                <img src="spectrogram.png" alt="Diagram">
+            </div>
+                <p>
+                    Above is an example for the <strong>down</strong>, however we also included <strong>up</strong> and <strong>Marvin</strong>. To shift up on the bike, one would simple say Marvin up. Marvin was our wake word, like Siri is to Apple.
+                </p>
+                  <p>
+                    At the end of the first semester, we sucessfully delivered a prototype albiet running on a PC. 
+                </p>
+
+        <div class="project-gallery video-container">
+
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/TnKCzKLVZSw?si=rv59OyPo3jAE0EAq" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>Charles Fischer | Electrical Engineering Portfolio</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        .coming-soon-container {
+            text-align: center;
+            padding: 100px 20px;
+            /* Adjusts colors using the CSS variables from the theme */
+            color: var(--color-text-primary);
+        }
+        .coming-soon-container h1 {
+            font-family: var(--font-heading);
+            font-size: 4em; /* Larger size for impact */
+            font-weight: 700;
+            color: var(--color-primary); /* Use the bright accent color */
+            margin-bottom: 0.5rem;
+        }
+        .coming-soon-container p {
+            font-size: 1.5em;
+            color: var(--color-text-secondary);
+            margin-top: 0;
+        }
+        /* Style the 'Go Back' link using the existing breadcrumb style */
+        .coming-soon-back-link {
+            /* Inherits breadcrumb-link styles from style.css */
+            font-size: 1.1em; 
+            display: inline-block; 
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-bar">
+        <div class="nav-left">
+            <a href="index.html" class="nav-name">Charles Fischer</a>
+            <span class="nav-title">|  Electrical Engineer</span>
+        </div>
+        <div class="nav-right">
+            <a href="index.html" class="nav-link">Projects</a>
+            <a href="about.html" class="nav-link"> About</a>
+
+            <a href="www.linkedin.com/in/charles-fischer-087573208" class="nav-icon" target="_blank" aria-label="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://github.com/Chizxsy" class="nav-icon" target="_blank" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="content">
+        <div class="coming-soon-container">
+            <a href="javascript:history.back()" class="breadcrumb-link coming-soon-back-link">&larr; Go Back</a>
+            
+            <h1>COMING SOON</h1>
+            <p>Currently hard at work debugging the software.</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Charles Fischer | Electrical Engineering Portfolio</p>
+    </footer>
+
+</body>
+</html>

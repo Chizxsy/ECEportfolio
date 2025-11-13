@@ -1,0 +1,446 @@
+/* ======== GLOBAL & THEME ======== */
+:root {
+    /* Space Theme Color Palette */
+    --color-background: #282C34; /* Deep space black/blue */
+    --color-surface: #474E5C;   /* Slightly lighter surface (for cards) */
+    --color-primary: #90D5FF;   /* Bright accent blue (like a star) */
+    --color-text-primary: #EAEAEA; /* Primary text (off-white) */
+    --color-text-secondary: #C0D6DF; /* Secondary text (gray) */
+    --color-border: #30363D;     /* Border color */
+
+    /* Typography */
+    --font-heading: 'Exo 2', sans-serif; /* Clean, slightly futuristic font */
+    --font-body: 'Lato', sans-serif;    /* Highly readable body font */
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* ======== TOP BAR / NAVIGATION ======== */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%; /* Generous padding for minimal feel */
+    background-color: #282C34;
+    border-bottom: 1px solid var(--color-border);
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+}
+
+.nav-name {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    text-decoration: none;
+}
+
+.nav-title {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--color-text-secondary);
+    margin-left: 0.75rem;
+    display: none; /* Hides title on small screens */
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem; /* Space out the links */
+}
+
+.nav-link {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent; /* For hover effect */
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+.nav-icon {
+    font-size: 1.5rem; /* Icon size */
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.nav-icon:hover {
+    color: var(--color-primary);
+    transform: scale(1.1);
+}
+
+/* ======== MAIN CONTENT ======== */
+.content {
+    width: 90%;
+    max-width: 1200px;
+    margin: 3rem auto; /* Creates space below the nav bar */
+}
+
+.hero {
+    text-align: center;
+    padding: 1rem 1rem;
+    margin-bottom: 2rem;
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--color-text-secondary);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ======== PROJECT GRID ======== */
+.project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns */
+    gap: 2rem;
+}
+
+.project-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    overflow: hidden; /* Ensures image corners are rounded */
+    text-decoration: none;
+    color: var(--color-text-primary);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px); /* Subtle lift effect */
+    box-shadow: 0 8px 25px rgba(88, 166, 255, 0.1); /* Faint blue glow */
+}
+
+.project-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover; /* Ensures images are uniform */
+    display: block;
+}
+
+.card-info {
+    padding: 1.5rem;
+}
+
+.card-info h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-primary);
+}
+
+.card-info p {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    margin: 0;
+}
+
+/* ======== FOOTER ======== */
+.footer {
+    text-align: center;
+    padding: 2rem 5%;
+    margin-top: 4rem;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+/* ======== RESPONSIVE DESIGN ======== */
+@media (max-width: 768px) {
+    .nav-title {
+        display: none; /* Hide title on smaller screens */
+    }
+
+    .top-bar {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr; /* Stack projects on mobile */
+    }
+
+    .hero h1 {
+        font-size: 2.25rem;
+    }
+}
+
+.project-detail {
+    /* This ensures the content is centered and has a readable width */
+    max-width: 900px; 
+    text-align: center;
+}
+
+.project-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.breadcrumb-link {
+    font-family: var(--font-heading);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin-bottom: 1rem;
+    transition: color 0.3s ease;
+}
+
+.breadcrumb-link:hover {
+    color: var(--color-primary);
+}
+
+.project-header h1 {
+    font-family: var(--font-heading);
+    font-size: 2.75rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--color-text-primary);
+}
+
+.project-subtitle {
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: var(--color-text-secondary);
+    max-width: 600px;
+    margin: 0.5rem auto 0;
+}
+
+.project-gallery {
+    margin-bottom: 3rem;
+}
+
+.project-gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px; /* Soft edges */
+    border: 1px solid var(--color-border);
+}
+
+.project-info .info-section {
+    margin-bottom: 2.5rem;
+}
+
+.project-info h3 {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    color: var(--color-primary); /* Use accent color for subheadings */
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.project-info p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+}
+
+.tech-list {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.tech-list li {
+    font-family: var(--font-heading);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    padding: 0.5rem 1rem;
+    border-radius: 20px; /* Pill shape */
+    font-size: 0.9rem;
+}
+
+/* Responsive update for single project text */
+@media (max-width: 768px) {
+    .project-header h1 {
+        font-size: 2rem;
+    }
+    .project-subtitle {
+        font-size: 1.1rem;
+    }
+}
+.nav-link.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+
+/* Add this to your style.css for responsive video embedding */
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+    max-width: 100%;
+    margin-bottom: 3rem; /* Matches the original project-gallery margin */
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px; /* To match your image border-radius */
+    border: 1px solid var(--color-border); /* To match your image border */
+}
+
+.capstone-tag {
+    margin: 1.25rem auto 3rem auto;  /* top | horizontal auto-centering | bottom spacing */
+    font-family: 'Exo 2', sans-serif; 
+    background-color: #474E5C; 
+    color: #90D5FF; 
+    border: 1px solid #90D5FF; 
+    padding: 0.5rem 1rem; 
+    border-radius: 20px;
+    font-size: 1rem; 
+    font-weight: 400;
+    display: inline-block;
+}
+
+.capstone-tag-alt{
+    margin: 1.25rem auto 3rem auto;  /* top | horizontal auto-centering | bottom spacing */
+    font-family: 'Exo 2', sans-serif; 
+    background-color: #474E5C; 
+    color: #CFB87C; 
+    border: 1px solid #565A5C; 
+    padding: 0.5rem 1rem; 
+    border-radius: 20px;
+    font-size: 1rem; 
+    font-weight: 400;
+    display: inline-block;
+}
+
+.code-bubble {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin: 2rem auto;
+    max-width: 800px;
+    overflow-x: auto; /* enables horizontal scroll if needed */
+    font-family: 'Fira Code', monospace; /* clean code font */
+    box-shadow: 0 4px 20px rgba(144, 213, 255, 0.1); /* subtle glow */
+}
+
+.code-bubble pre {
+    margin: 0;
+    white-space: pre-wrap;
+    color: var(--color-text-secondary);
+}
+
+.code-bubble code {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--color-primary); /* bright accent text */
+}
+
+
+/* ======== ABOUT PAGE LAYOUT ======== */
+
+
+.about-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4rem;
+    padding: 3rem 0;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+/* Subtle entrance animation */
+.about-hero > * {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeUp 0.6s ease forwards;
+}
+
+.about-intro {
+    flex: 1;
+    min-width: 320px;
+}
+
+/* Futuristic-glow profile image */
+.profile-photo {
+    width: 270px;
+    height: 270px;
+    border-radius: 16px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 12px 35px rgba(144, 213, 255, 0.18),
+                0 0 18px rgba(0, 180, 255, 0.15);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.profile-photo:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 45px rgba(144, 213, 255, 0.22),
+                0 0 25px rgba(0, 180, 255, 0.28);
+}
+
+/* Mobile adjustments */
+@media (max-width: 850px) {
+    .about-hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 2.5rem;
+        padding: 2.5rem 0;
+    }
+
+    .profile-photo {
+        width: 65%;
+        max-width: 250px;
+    }
+}
+
+/* Simple animation */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

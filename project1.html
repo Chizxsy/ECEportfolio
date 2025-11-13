@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPGA Oscilloscope</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="top-bar">
+        <div class="nav-left">
+            <a href="index.html" class="nav-name">Charles Fischer</a>
+            <span class="nav-title">|  Electrical Engineer</span>
+        </div>
+        <div class="nav-right">
+            <a href="index.html" class="nav-link">Projects</a>
+            <a href="about.html" class="nav-link"> About</a>
+
+            
+            <a href="www.linkedin.com/in/charles-fischer-087573208" class="nav-icon" target="_blank" aria-label="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://github.com/Chizxsy" class="nav-icon" target="_blank" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="content project-detail">
+
+        <header class="project-header">
+            <a href="index.html" class="breadcrumb-link">&larr; Back to Projects</a>
+            <h1>FPGA Oscilloscope</h1>
+            <p class="project-subtitle">
+                A Max10 FPGA Oscilloscope that samples signals with the ADC and outputs them on the VGA display.
+            </p>
+        </header>
+
+        </div>
+
+        <div class="project-gallery">
+            <img src="IMG_1565.jpeg" alt="Main project image">
+            </div>
+
+        <div class="project-info">
+            
+            <div class="info-section">
+                <h3>Project Objective</h3>
+                <p>
+                    The primary goal was to replicate a BK Precision 1479B 30 MHz Oscilloscope as close a possible, given the 1 MHz sampling rate limitiation of the built in analog to digital converter. The secondary goal was to add one modern feature, the fast fourier transform.
+                </p>
+            </div>
+
+            <div class="info-section">
+                <h3>Tools & Technologies</h3>
+                <ul class="tech-list">
+                    <li>Altera Quartus Prime</li>
+                    <li>Terasic DE10-Lite Board</li>
+                    <li>Verilog</li>
+                    <li>VHDL</li>
+                    <li>Tcl Scripts</li>
+                    <li>ADC Toolkit</li>
+                    <li>MATLAB (Signal Analysis & Testing)</li>
+                </ul>
+            </div>
+
+            <div class="info-section">
+                <h3>Process & Challenges</h3>
+                <p>
+                    The design process commenced with a top level diagram map out what was needed. 
+                </p>
+                <div class="project-gallery">
+                    <img src="oscope_top_diagram.png" alt="Diagram">
+                </div>
+                <p>
+                   The implementation started in Intel Quartus Prime Platform Designer, creating an analog to digital system (clocks, plls, JTAG, pipelining, modular ADC core) for ADC Toolkit testing. The data was then fed into MATLAB for feasibility analysis.
+                </p>
+                  <div class="project-gallery">
+                    <img src="2choscope.png" alt="Diagram">
+                </div>
+                <p>
+                    The next step was writing a verilog VGA display driver using a horizonal and verical counter for the pixels. This design was overcomplicated, relying on 3 clock domain and a lot more logic to plot pixels using Bressenham, resulting in the image below.
+                </p>
+                <div class="project-gallery">
+                    <img src="IMG_1422 2.jpeg" alt="Diagram">
+                </div>
+                 <p>
+                   Initially, I tried debugging by tracing the data in Signal Tap II Logic Analyzer but that only revealed a larger problem. The state machine controlling the capture, calculate pixel, draw was stuck in the draw state. It was clear that there was a larger problem at hand, clock domains. 
+                </p>
+                <p>
+                    Only after cutting back some of the logic and greatly simplifying the system clocking, was a clean sine wave plot obtained. From there, features like quadrature encoded timebase decimation could be introduced.   
+                </p>
+                <div class="project-gallery">
+                    <img src="IMG_1565.jpeg" alt="Main project image">
+                </div>
+            </div>
+            <div class="info-section">
+                <h3>Whats next?</h3>
+                <p>
+                    The FFT IP block has been instantiated into the design but needs another dual port RAM to store the FFT data.
+
+                    Additionally, for dual channel operation with the same 1MHz bandwidth another ADC is need. For convenence, I plan to do this using a PSoC5 dev board with the same 1MHz 12 bit SAR ADC. The data will be streamed over SPI, which at a 25MHz clock rate, should be enought to get data to memeory reliably. 
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>Charles Fischer | Electrical Engineering Portfolio</p>
+    </footer>
+
+</body>
+</html>

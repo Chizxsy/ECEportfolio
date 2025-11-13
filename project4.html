@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPGA Oscilloscope</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+
+</head>
+<body>
+
+    <nav class="top-bar">
+        <div class="nav-left">
+            <a href="index.html" class="nav-name">Charles Fischer</a>
+            <span class="nav-title">|  Electrical Engineer</span>
+        </div>
+        <div class="nav-right">
+            <a href="index.html" class="nav-link">Projects</a>
+            <a href="about.html" class="nav-link"> About</a>
+
+            
+            <a href="www.linkedin.com/in/charles-fischer-087573208" class="nav-icon" target="_blank" aria-label="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://github.com/Chizxsy" class="nav-icon" target="_blank" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="content project-detail">
+
+        <header class="project-header">
+            <a href="index.html" class="breadcrumb-link">&larr; Back to Projects</a>
+            <h1>TCP/IP 3D Printer Control</h1>
+            <p class="project-subtitle">
+                A Raspberry Pi based wireless 3D printer control scheme using USB and Web Sockets. 
+            </p>
+        </header>
+
+        <div class="capstone-tag-alt">
+            Advanced Linux Capstone | <strong>University of Colorado Boulder</strong>
+        </div>
+
+        <div class="project-gallery video-container">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/iY6ORxbROTU?si=eFgC6Xzj783lX7LV" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+        <div class="project-info">
+            
+            <div class="info-section">
+                <h3>Project Objective</h3>
+                <p>
+                    Write C code to communicate over USB with the printer and transmit or recieve data from a web socket. Once functional, the object was to create a Buildroot image for the Raspberry Pi.  
+                </p>
+            </div>
+
+            <div class="info-section">
+                <h3>Tools & Technologies</h3>
+                <ul class="tech-list">
+                    <li>C</li>
+                    <li>Buildroot</li>
+                    <li>Raspberry Pi 3B+</li>
+                    <li>Node JS</li>
+                    <li>Agile</li>
+
+                </ul>
+            </div>
+
+            <div class="info-section">
+                <h3>Process & Challenges</h3>
+                <p>
+                    The project started with the basics of establishing communication with the Marlin Firmware over USB. The first goal was to receive the data that the printer sends upon startup. After using IOCTL, the printer was sucessfully restarted and printed out the startup data over serial.
+                </p>
+                 <p>
+                    The next goal of this project was to get the web server working with the data from the printer. I've written a couple different web sockets now and just used that code, adding header files to link the send and receive fucntions.
+                    
+                </p>
+                <p>
+                  The final goal was to pull files from Github into a Buildroot recipe and configure the build for Raspberry Pi.
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>Charles Fischer | Electrical Engineering Portfolio</p>
+    </footer>
+
+</body>
+</html>
